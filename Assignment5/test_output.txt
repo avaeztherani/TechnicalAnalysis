@@ -1,0 +1,42 @@
+TEST SUMMARY
+                                               test status
+                          sma   period 3 (7 values)   PASS
+               ema   period 3, last value 22.078125   PASS
+                          stdev population = 4.9466   PASS
+                    macd  histogram first value = 0   PASS
+                      linreg(d, 5, 0) slope = 26/35   PASS
+                    rsi   period 5, day 6 = 50.5263   PASS
+                   crossover  Up at position 4 only   PASS
+                  crossunder (a2 under d) True at 4   PASS
+          sma   stops when data shorter than period   PASS
+                 linreg stops when offset >= length   PASS
+                 crossover stops on unequal lengths   PASS
+ stoch_rsi stops when period > data (brief example)   PASS
+                                sma(20) == TTR::SMA   PASS
+                        stdev == sd * sqrt((n-1)/n)   PASS
+                  linreg(30,0) == lm() on 31 points   PASS
+                  rsi(14) meets TTR::RSI by day 500   PASS
+                         stoch_rsi %K inside [0, 1]   PASS
+
+17 of 17 passed
+
+RAW VALUES (brief sample data)
+sma(d,3)      : 12.3333 15.6667 17.6667 20 21.6667 23.6667 23.3333 
+ema(d,3)      : 10 11 13 16.5 17.25 19.625 22.3125 23.1562 22.0781 
+macd line     : 0 0.8333 1.8056 2.662 3.3372 3.8394 4.2002 
+signal line   : 0 0.5556 1.3889 2.2377 2.9707 3.5498 3.9834 
+histogram     : 0 0.2778 0.4167 0.4244 0.3665 0.2896 0.2168 
+stdev(d)      : 4.9466 
+linreg slope  : 0.7429  intercept: 19.0667 
+rsi(rdat,5)   : NA NA NA NA NA 50.53 68.93 71.84 78.21 66.86 
+%K            : NA NA NA NA NA 0.4781 0.8114 0.7866 
+%D            : NA NA NA NA NA 0.692 
+crossover     : None None None Up None None None None None 
+crossunder    : None False False False False False False False False 
+
+RSI(14) vs TTR on ttrc (gap closes as smoothing settles)
+ day    mine     ttr
+  15 69.3757 67.2131
+  30 71.3566 70.4377
+ 100 59.6393 59.6339
+ 500 55.9795 55.9795
